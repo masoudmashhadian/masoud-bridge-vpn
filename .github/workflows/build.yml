@@ -203,20 +203,12 @@ jobs:
         run: gradle --no-daemon :app:assembleRelease :app:assembleDebug :app:assembleDebugAndroidTest
       - name: Show the APK sizes
         run: find app/build/outputs/apk -name '*.apk' -exec ls -l {} +
-      - name: Publish installable debug APK and unsigned release builds
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "masoud-vpn-${{ github.run_number }}" \
-            --target "${{ github.sha }}" \
-            --title "Masoud VPN 0.7.1 (Build 53)" \
-            --notes "Masoud VPN Android build. The universal debug APK is signed with the Android debug key for direct testing. Release-variant APKs are unsigned and require the owner's release keystore." \
-            app/build/outputs/apk/debug/*universal*.apk \
-            app/build/outputs/apk/release/*.apk
       - name: Gather the test APKs
         run: |
           mkdir -p apks/debug apks/androidTest/debug
+          mkdir -p apks/release
           cp app/build/outputs/apk/debug/*.apk apks/debug/
+          cp app/build/outputs/apk/release/*.apk apks/release/
           cp app/build/outputs/apk/androidTest/debug/*.apk apks/androidTest/debug/
       - name: Keep the test APKs for the emulator
         uses: actions/cache/save@v4
@@ -329,3 +321,14 @@ jobs:
           name: screenshots
           path: screenshots
           retention-days: 7
+
+      - name: Publish installable APKs after emulator tests pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "masoud-vpn-${{ github.run_number }}" \
+            --target "${{ github.sha }}" \
+            --title "Masoud VPN 0.7.1 (Build 53)" \
+            --notes "Masoud VPN Android build. The universal debug APK is signed with the Android debug key for direct testing. Release-variant APKs are unsigned and require the owner's release keystore." \
+            apks/debug/*universal*.apk \
+            apks/release/*.apk
