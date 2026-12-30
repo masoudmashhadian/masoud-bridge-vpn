@@ -3,6 +3,7 @@ package io.github.m4hdisa.bridge.ui
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.text.format.DateUtils
 import android.text.format.Formatter
@@ -810,6 +811,15 @@ private fun ConfigSheet(model: AppModel, server: Server, source: String, onQr: (
         SheetRow(Icons.QrCode, stringResource(R.string.server_qr), onClick = onQr)
         SheetRow(Icons.Copy, stringResource(R.string.server_copy)) {
             copy(context, server.link)
+            onDone()
+        }
+        SheetRow(Icons.Share, stringResource(R.string.server_share)) {
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, server.link)
+                putExtra(Intent.EXTRA_SUBJECT, server.name)
+            }
+            context.startActivity(Intent.createChooser(send, server.name))
             onDone()
         }
         RemoveRow(stringResource(R.string.remove)) {
