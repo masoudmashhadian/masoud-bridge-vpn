@@ -82,6 +82,7 @@
     <string name="sub_copy">Copy address</string>
     <string name="remove">Remove</string>
     <string name="server_copy">Copy link</string>
+    <string name="server_share">Share configuration</string>
     <string name="unusable">Can\'t be used: %1$s</string>
     <string name="empty_title">No servers yet</string>
     <string name="empty_servers">Add a share link or a subscription, or try the free public configs.</string>
