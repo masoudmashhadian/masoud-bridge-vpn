@@ -203,10 +203,16 @@ jobs:
         run: gradle --no-daemon :app:assembleRelease :app:assembleDebug :app:assembleDebugAndroidTest
       - name: Show the APK sizes
         run: find app/build/outputs/apk -name '*.apk' -exec ls -l {} +
-      - name: The release APKs (unsigned), as a draft release to be signed
+      - name: Publish installable debug APK and unsigned release builds
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "ci-${{ github.run_id }}" --draft --target "${{ github.sha }}" --title "CI ${{ github.run_id }} (unsigned)" --notes "Unsigned build, deleted once signed." app/build/outputs/apk/release/*.apk
+        run: |
+          gh release create "masoud-vpn-${{ github.run_number }}" \
+            --target "${{ github.sha }}" \
+            --title "Masoud VPN 0.7.1 (Build 53)" \
+            --notes "Masoud VPN Android build. The universal debug APK is signed with the Android debug key for direct testing. Release-variant APKs are unsigned and require the owner's release keystore." \
+            app/build/outputs/apk/debug/*universal*.apk \
+            app/build/outputs/apk/release/*.apk
       - name: Gather the test APKs
         run: |
           mkdir -p apks/debug apks/androidTest/debug
