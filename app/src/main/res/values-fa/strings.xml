@@ -82,6 +82,7 @@
     <string name="sub_copy">کپی آدرس</string>
     <string name="remove">حذف</string>
     <string name="server_copy">کپی لینک</string>
+    <string name="server_share">اشتراک‌گذاری کانفیگ</string>
     <string name="unusable">قابل استفاده نیست: %1$s</string>
     <string name="empty_title">هنوز سروری نیست</string>
     <string name="empty_servers">یک لینک یا اشتراک اضافه کنید، یا کانفیگ‌های عمومی رایگان را امتحان کنید.</string>
